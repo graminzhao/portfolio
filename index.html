@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赵佳明 GraminZhao · 个人作品集</title>
+  <meta name="description" content="赵佳明（GraminZhao）—— 个人摄影师 / AIGC 视频创作者，正在走向 AI 产品与 OPC 一人公司" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 自定义光标 -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- 滚动进度条 -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 导航 -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo magnetic" data-cursor>
+        <span class="logo-mark">赵</span>
+        <span class="logo-text">GRAMINZHAO</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">关于</a></li>
+        <li><a href="#works" class="nav-link">摄影</a></li>
+        <li><a href="#aigc" class="nav-link">短片</a></li>
+        <li><a href="#ai" class="nav-link">AI 产品</a></li>
+        <li><a href="#experience" class="nav-link">经历</a></li>
+        <li><a href="#contact" class="nav-link">联系</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 首屏 -->
+  <header class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1" data-depth="0.03"></div>
+      <div class="blob blob-2" data-depth="0.06"></div>
+      <div class="blob blob-3" data-depth="0.02"></div>
+      <div class="grid-overlay"></div>
+      <div class="noise"></div>
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <p class="hero-eyebrow reveal">📸 你好，我是</p>
+      <h1 class="hero-title reveal" data-delay="1">
+        赵<span class="gradient-text">佳明</span>
+      </h1>
+      <div class="hero-sub reveal" data-delay="2">
+        <span class="code-hint">@</span>
+        <span id="typewriter"></span><span class="type-caret">|</span>
+      </div>
+      <p class="hero-desc reveal" data-delay="3">
+        用镜头记录世界，用 AI 重新想象画面。<br />
+        摄影摄像 / 剪辑 / AIGC 创作，正在把热爱做成一家一人公司。
+      </p>
+      <div class="hero-cta reveal" data-delay="4">
+        <a href="#works" class="btn btn-primary magnetic" data-cursor>看我的作品 ✦</a>
+        <a href="#contact" class="btn btn-ghost magnetic" data-cursor>联系我</a>
+      </div>
+    </div>
+
+    <div class="hero-meta reveal" data-delay="5">
+      <div class="meta-item"><span class="meta-label">GraminZhao</span><span class="meta-value">个人摄影师 · 创作者</span></div>
+      <div class="meta-item"><span class="meta-label">状态</span><span class="meta-value status-dot"></span></div>
+      <div class="meta-item"><span class="meta-label">方向</span><span class="meta-value">摄影 / AIGC / AI 产品</span></div>
+    </div>
+
+    <a href="#about" class="scroll-hint" aria-label="向下滚动">
+      <span class="mouse"><span class="wheel"></span></span>
+      <span class="scroll-hint-text">向下滚动探索</span>
+    </a>
+  </header>
+
+  <main>
+    <!-- 关键词跑马灯 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>摄影</span><i>✦</i><span>摄像</span><i>✦</i><span>剪辑</span><i>✦</i><span>调色</span><i>✦</i><span>AIGC</span><i>✦</i><span>Midjourney</span><i>✦</i><span>ComfyUI</span><i>✦</i><span>Runway</span><i>✦</i><span>Vibe Coding</span><i>✦</i><span>AI 产品</span><i>✦</i><span>OPC</span><i>✦</i>
+        <span>摄影</span><i>✦</i><span>摄像</span><i>✦</i><span>剪辑</span><i>✦</i><span>调色</span><i>✦</i><span>AIGC</span><i>✦</i><span>Midjourney</span><i>✦</i><span>ComfyUI</span><i>✦</i><span>Runway</span><i>✦</i><span>Vibe Coding</span><i>✦</i><span>AI 产品</span><i>✦</i><span>OPC</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- 关于我 · Bento Grid -->
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2 class="section-title">关于<span class="gradient-text">我</span></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-intro tilt reveal">
+          <h3>你好，我是赵佳明 👋</h3>
+          <p>
+            英文名 <b>GraminZhao</b>。我是一名个人摄影师，也是 AIGC 视频创作者。
+            我的创作有两个方向：一个向外，用镜头记录真实世界；一个向内，用算法生成想象画面。
+            真实与虚拟之间，就是我最想探索的影像地带。
+          </p>
+          <p>
+            大学本科在读期间，我开创了自己的个人影像工作室，开始把热爱变成作品，也把作品变成能力。
+            日常里，我不是在拍摄、剪辑、调色，就是在用 Vibe Coding 折腾小产品，研究 AI 产品的一切可能。
+            摄影让我理解画面，AIGC 让我突破边界，代码和产品思维则让我把灵感变成可复用的系统。
+          </p>
+          <p>
+            我的目标很明确：把摄影、AIGC、剪辑调色、产品探索串成一条内容流水线，
+            持续创作、持续迭代，最终开一家属于自己的 <b class="hl">OPC（One Person Company，一人公司）</b>。
+          </p>
+          <p class="tile-quote">
+            「如果你也对影像、AI、内容创作和一人公司感兴趣，欢迎来认识一下。
+            也许下一次灵感碰撞，就能变成一件有意思的作品。」
+          </p>
+        </article>
+
+        <article class="tile tile-stats reveal" data-delay="1">
+          <div class="stats-inner">
+            <div class="stat">
+              <span class="stat-num"><span data-count="10000">0</span><em>+</em></span>
+              <span class="stat-label">摄影作品 / 张</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-count="2">0</span><em>条</em></span>
+              <span class="stat-label">AIGC 短片</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-count="4">0</span><em>条</em></span>
+              <span class="stat-label">微电影短片</span>
+              <span class="stat-sub">🏅 2 部入围国家级奖项</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span data-count="3">0</span><em>款</em></span>
+              <span class="stat-label">在研 AI 产品</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile tile-mini tilt reveal" data-delay="1">
+          <div class="tile-icon">📷</div>
+          <h3>摄影摄像</h3>
+          <p>人像 / 风光 / 活动跟拍，从布光到成片独立完成。</p>
+        </article>
+
+        <article class="tile tile-mini tilt reveal" data-delay="2">
+          <div class="tile-icon">✂️</div>
+          <h3>剪辑后期</h3>
+          <p>节奏、调色与声音设计，成片即风格。</p>
+        </article>
+
+        <article class="tile tile-mini tilt reveal" data-delay="3">
+          <div class="tile-icon">🤖</div>
+          <h3>AIGC 创作</h3>
+          <p>TapNow / Lovart / ComfyUI，探索生成式影像。</p>
+        </article>
+
+        <article class="tile tile-mini tilt reveal" data-delay="4">
+          <div class="tile-icon">🚀</div>
+          <h3>AI 产品 → OPC</h3>
+          <p>Vibe Coding 造产品，目标开一家一人公司。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 摄影作品 · Bento 相册 -->
+    <section class="section" id="works">
+      <div class="section-head reveal">
+        <span class="section-index">02</span>
+        <h2 class="section-title">摄影<span class="gradient-text">作品</span></h2>
+      </div>
+
+      <!-- 按画幅比例排版：超宽全景通栏，横幅按比例分配跨度 -->
+      <div class="bento bento-photos">
+        <figure class="tile photo-tile p12 h-30 reveal" data-cursor>
+          <img class="cover-img" src="assets/photo-sunrise.jpg" alt="日出朝霞" loading="lazy" />
+          <figcaption>
+            <h3>日出朝霞 <i>·</i> 湖山破晓</h3>
+            <p>天光刺破云层，湖面收下整片朝霞，远山与塔影刚刚醒来。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile p7 h-42 reveal" data-cursor>
+          <img class="cover-img" src="assets/photo-skyline.jpg" alt="城市天际线" loading="lazy" />
+          <figcaption>
+            <h3>城市天际线 <i>·</i> 暮色金晖</h3>
+            <p>薄雾漫过江面，摩天楼群在黄昏里长出金色的轮廓。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile p5 h-42 reveal" data-delay="1" data-cursor>
+          <img class="cover-img" src="assets/photo-street.jpg" alt="城市街头" loading="lazy" />
+          <figcaption>
+            <h3>城市街头 <i>·</i> 荷塘即景</h3>
+            <p>荷风摇曳的桥头，都市人在一方绿意里短暂靠岸。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile reveal" data-cursor>
+          <img class="cover-img" src="assets/photo-portrait.jpg" alt="窗边人像" loading="lazy" />
+          <figcaption>
+            <h3>窗边人像 <i>·</i> 一隅柔光</h3>
+            <p>午后光线斜斜落进窗棂，安静与专注自成一方世界。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile reveal" data-delay="1" data-cursor>
+          <img class="cover-img" src="assets/photo-concert.jpg" alt="李荣浩演唱会" loading="lazy" />
+          <figcaption>
+            <h3>李荣浩演唱会 <i>·</i> 声浪之海</h3>
+            <p>人声鼎沸处，我用镜头收藏了靠近热爱的那个瞬间。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile reveal" data-delay="2" data-cursor>
+          <img class="cover-img" src="assets/photo-seaside.jpg" alt="海边" loading="lazy" />
+          <figcaption>
+            <h3>海边蓝调 <i>·</i> 潮汐之间</h3>
+            <p>巨轮泊进浅滩，海鸟低旋，海风把时间吹得很慢很慢。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile p5 h-36 reveal" data-cursor>
+          <img class="cover-img" src="assets/photo-sunset.jpg" alt="日落" loading="lazy" />
+          <figcaption>
+            <h3>日落晚霞 <i>·</i> 桥畔流金</h3>
+            <p>夕阳穿过柳梢，为石桥洒下最后一把碎金。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+
+        <figure class="tile photo-tile p7 h-36 reveal" data-delay="1" data-cursor>
+          <img class="cover-img" src="assets/photo-city.jpg" alt="城市风光" loading="lazy" />
+          <figcaption>
+            <h3>城市风光 <i>·</i> 华灯初上</h3>
+            <p>蓝调时刻，浦江两岸灯火渐次亮起，城市换上夜的盛装。</p>
+            <span class="photo-arrow">查看 →</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- AIGC & 短片项目 -->
+    <section class="section" id="aigc">
+      <div class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2 class="section-title">AIGC <span class="gradient-text">&</span> 短片项目</h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-media tilt reveal" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🎬</span><span class="tile-cat">AIGC 短片</span></div>
+          <h3>《C计划》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-cplan-poster.jpg" src="assets/videos/video-cplan.mp4"></video></div>
+          <p>使用 Lovart + TapNow 完成分镜及正片创作。</p>
+          <div class="tags"><span>Lovart</span><span>TapNow</span><span>AIGC</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-delay="1" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🌦️</span><span class="tile-cat">启航短片</span></div>
+          <h3>《晴天雨天》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-qingtian-poster.jpg" src="assets/videos/video-qingtian.mp4"></video></div>
+          <p>
+            我们以一部特别的短片，揭开这份记忆的深层密码。我们运用魔幻现实的光影，
+            复刻每个华理人都曾经历的成长——当变幻成为青春的注脚，当身份切换隐喻着成长的阵痛。
+          </p>
+          <div class="tags"><span>魔幻现实</span><span>剧情短片</span><span>校园题材</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🌸</span><span class="tile-cat">公益短片</span></div>
+          <h3>《繁花・似锦》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-fanhua-poster.jpg" src="assets/videos/video-fanhua.mp4"></video></div>
+          <p>
+            作为观众，我大胆对《繁花》宇宙二创，续写宝总的故事。该片成功入围第五届
+            “守住钱袋子·护好幸福家”防范非法金融活动短视频征集大赛青年风采奖。
+          </p>
+          <div class="tags"><span>影视二创</span><span>公益短片</span><span>青年风采奖</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-delay="1" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🤖</span><span class="tile-cat">公益 AIGC 短片</span></div>
+          <h3>《收益之外》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-shouyi-poster.jpg" src="assets/videos/video-shouyi.mp4"></video></div>
+          <p>
+            这是我真正意义上独立完成的 AI 短片，全程在 TapNow 完成。该片成功入围第六届
+            “守住钱袋子·护好幸福家”防范非法金融活动短视频征集大赛（校园赛道）青年优秀作品。
+          </p>
+          <div class="tags"><span>TapNow</span><span>独立完成</span><span>校园赛道</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🎙️</span><span class="tile-cat">个人播客</span></div>
+          <h3>《青春颂》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-qingchun-poster.jpg" src="assets/videos/video-qingchun.mp4"></video></div>
+          <p>配合学院宣传工作，由我发起，工作室联合创作的个人播客系列。</p>
+          <div class="tags"><span>播客</span><span>工作室联合创作</span><span>学院宣传</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-delay="1" data-cursor>
+          <div class="tile-head"><span class="tile-icon big">🎤</span><span class="tile-cat">自媒体视频</span></div>
+          <h3 class="title-sm">《大学四年，你最大的遗憾是什么？我采访了一百位学长学姐……》</h3>
+          <div class="video-embed"><video controls playsinline preload="metadata" poster="assets/video-interview-poster.jpg" src="assets/videos/video-interview.mp4"></video></div>
+          <p>毕业季特别视频企划，通过影像保留学长学姐们的大学遗憾。该视频全网播放量突破 13w+。</p>
+          <div class="tags"><span>街头采访</span><span>毕业季企划</span><span>全网 13w+ 播放</span></div>
+        </article>
+
+        <article class="tile tile-todo reveal">
+          <h3>未完待续 ……</h3>
+          <p>我的创作之路从未停止过，未来会持续创作内容……</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI 产品 -->
+    <section class="section" id="ai">
+      <div class="section-head reveal">
+        <span class="section-index">04</span>
+        <h2 class="section-title">AI <span class="gradient-text">产品</span></h2>
+      </div>
+
+      <div class="bento">
+        <article class="tile tile-media tilt reveal" data-cursor>
+          <div class="tile-icon big">🧩</div>
+          <h3>商小圆 · 融媒体工作室协作工作台</h3>
+          <p>
+            这是给工作室专门开发的内部协作工作台，集成了热点捕捉、选题提报、任务发布、
+            项目管理等功能，同时也与工作室办公协作软件飞书形成联动，协同提效。
+          </p>
+          <div class="tags"><span>内部工具</span><span>飞书联动</span><span>项目管理</span></div>
+        </article>
+
+        <article class="tile tile-media tilt reveal" data-delay="1" data-cursor>
+          <div class="tile-icon big">🧭</div>
+          <h3>TripMate · 旅游攻略协作平台</h3>
+          <p>我在开发的产品：免 Key 地图标点、行程时间轴、多人实时协同，做攻略像共享文档一样简单。</p>
+          <div class="tags"><span>网页版</span><span>免 Key 地图</span><span>实时协作</span></div>
+        </article>
+
+        <article class="tile tile-todo reveal">
+          <h3>未完待续 ……</h3>
+          <p>更多 AI 产品正在孵化，用 Vibe Coding 把想法一步步做成现实……</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 我的经历 -->
+    <section class="section" id="experience">
+      <div class="section-head reveal">
+        <span class="section-index">05</span>
+        <h2 class="section-title">我的<span class="gradient-text">经历</span></h2>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"><span id="timelineProgress"></span></div>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card tilt" data-cursor>
+            <div class="tl-head">
+              <div>
+                <h3>独立摄影师</h3>
+                <p class="tl-company">个人影像工作室</p>
+              </div>
+              <span class="tl-date">2023 — 至今</span>
+            </div>
+            <ul class="tl-list">
+              <li>大学本科在校期间开创个人影像工作室</li>
+              <li>承接人像、活动与商业拍摄，从布光、拍摄到后期独立完成</li>
+              <li>搭建自己的调色与成片流水线，形成稳定的个人风格</li>
+            </ul>
+            <div class="tags"><span>人像</span><span>商拍</span><span>后期</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card tilt" data-cursor>
+            <div class="tl-head">
+              <div>
+                <h3>AIGC 视频创作者</h3>
+                <p class="tl-company">全网内容平台</p>
+              </div>
+              <span class="tl-date">2026.03 — 至今</span>
+            </div>
+            <ul class="tl-list">
+              <li>持续探索生成式影像，发布 AIGC 实验短片与混剪作品</li>
+              <li>把 AI 生成融入实拍工作流，摸索「实拍 + 生成」的混合语法</li>
+              <li>2026.03 - 2026.06，在上海跃迁计划数字科技有限公司担任 AIGC 视频生成实习生</li>
+            </ul>
+            <div class="tags"><span>TapNow</span><span>Lovart</span><span>内容创作</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card tilt" data-cursor>
+            <div class="tl-head">
+              <div>
+                <h3>新闻宣传处 · 实习锻炼</h3>
+                <p class="tl-company">中国国际进口博览局</p>
+              </div>
+              <span class="tl-date">2026.08 — 2026.11</span>
+            </div>
+            <ul class="tl-list">
+              <li>参与第九届中国国际进口博览会新闻宣传筹备工作</li>
+              <li>协助完成媒体资料整理归档、宣传物料校对、官方新媒体内容协助</li>
+              <li>参与新闻中心筹建辅助、展前预热宣传素材准备及日常信息统计等工作</li>
+            </ul>
+            <div class="tags"><span>新闻宣传</span><span>媒体协作</span><span>大型展会</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card tilt" data-cursor>
+            <div class="tl-head">
+              <div>
+                <h3>影像社指导老师</h3>
+                <p class="tl-company">华东理工大学附属中学</p>
+              </div>
+              <span class="tl-date">2025 — 至今</span>
+            </div>
+            <ul class="tl-list">
+              <li>指导影像社日常教学与创作，讲授摄影基础、构图与用光</li>
+              <li>带领社员完成校园活动跟拍与主题创作，组织作品点评与校园影展</li>
+              <li>把一线摄影与 AIGC 创作经验带进课堂，帮助学生用影像表达自我</li>
+            </ul>
+            <div class="tags"><span>摄影教学</span><span>社团指导</span><span>校园影展</span></div>
+          </div>
+        </article>
+
+        <article class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card tilt" data-cursor>
+            <div class="tl-head">
+              <div>
+                <h3>AI 产品 & Vibe Coding 探索</h3>
+                <p class="tl-company">在路上 → OPC</p>
+              </div>
+              <span class="tl-date">进行中</span>
+            </div>
+            <ul class="tl-list">
+              <li>用 Vibe Coding 开发自己的产品（如 TripMate、商小圆），学习完整产品链路</li>
+              <li>目标：以摄影 + AIGC + AI 产品成立一人公司（OPC）</li>
+            </ul>
+            <div class="tags"><span>Vibe Coding</span><span>AI 产品</span><span>OPC</span><span>Zcode</span><span>traework</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section contact" id="contact">
+      <div class="section-head reveal">
+        <span class="section-index">06</span>
+        <h2 class="section-title">保持<span class="gradient-text">联系</span></h2>
+      </div>
+
+      <div class="bento contact-bento">
+        <article class="tile tile-contact tilt reveal">
+          <p class="contact-lead">
+            正在寻找 <b class="gradient-text">拍摄合作</b> 与 <b class="gradient-text">AIGC 联动</b> 机会，<br />
+            也欢迎聊聊 AI 产品与 OPC。
+          </p>
+          <a href="mailto:graminzhao@163.com" class="contact-mail magnetic" data-cursor>
+            graminzhao@163.com <span class="mail-arrow">→</span>
+          </a>
+          <div class="social-row">
+            <a href="https://xhslink.cn/o/7v0OWlabiUs" target="_blank" rel="noopener noreferrer" class="social-chip magnetic" data-cursor>
+              <span class="chip-icon"><img src="assets/icon-xhs.png" alt="小红书" /></span>小红书
+            </a>
+            <a href="https://b23.tv/9Wx9zDV" target="_blank" rel="noopener noreferrer" class="social-chip magnetic" data-cursor>
+              <span class="chip-icon"><img src="assets/icon-bilibili.png" alt="bilibili" /></span>bilibili
+            </a>
+            <a href="https://v.douyin.com/roM_kjERjhU/" target="_blank" rel="noopener noreferrer" class="social-chip magnetic" data-cursor>
+              <span class="chip-icon"><img src="assets/icon-douyin.png" alt="抖音" /></span>抖音
+            </a>
+            <button type="button" class="social-chip qr-chip magnetic" data-cursor>
+              <span class="chip-icon"><img src="assets/icon-channels.png" alt="视频号" /></span>视频号
+              <span class="qr-pop">
+                <img src="assets/channels-qr.jpg" alt="视频号二维码" />
+                <p>扫一扫，关注我的视频号</p>
+              </span>
+            </button>
+          </div>
+          <p class="contact-hint">✦ 点击图标即可跳转对应主页 · 视频号悬停扫码关注</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 赵佳明 GraminZhao · 用 <span class="gradient-text">📷</span> 和 Vibe Coding 完成</p>
+    <p class="footer-tip">移动鼠标试试 · 滚动滚轮探索 ✦</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
