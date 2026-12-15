@@ -212,4 +212,23 @@
       heroContent.style.opacity = String(1 - p * 0.9);
     }, { passive: true });
   }
+
+  /* ---------- 11. 衣晴宣传片，保留直接打开视频的链接 ---------- */
+  const film = document.getElementById('yiqing-film');
+  if (film?.showModal) {
+    const video = film.querySelector('video');
+    document.querySelectorAll('#yiqing [data-film]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        film.showModal();
+        video.play().catch(() => { /* 浏览器限制自动播放时仍可使用原生控件 */ });
+      });
+    });
+    film.querySelector('button').addEventListener('click', () => film.close());
+    film.addEventListener('click', (event) => {
+      if (event.target === film) film.close();
+    });
+    film.addEventListener('close', () => video.pause());
+  }
 })();

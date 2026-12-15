@@ -596,6 +596,134 @@ ul { list-style: none; }
   border-radius: 99px;
 }
 
+/* ---------- 衣晴 · 交互原型与竖屏宣传片 ---------- */
+.yiqing {
+  grid-column: 1 / -1;
+  scroll-margin-top: 90px;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(28px, 4vw, 52px);
+}
+.yiqing::before {
+  background: radial-gradient(ellipse 50% 85% at 81% 55%, #ad592b45, transparent);
+  opacity: 1;
+}
+.yiqing-copy { position: relative; }
+.yiqing-mark, .yiqing-actions, .yiqing-actions .btn, .yiqing-download {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.yiqing-mark {
+  color: var(--accent-2);
+  font: 600 14px var(--font-mono);
+  letter-spacing: .1em;
+}
+.yiqing h3 { margin: 12px 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.4; }
+.yiqing p { max-width: 30em; margin-bottom: 18px; font-size: 15px; line-height: 1.85; color: #c1b3a3; }
+.yiqing-actions { margin-top: 30px; gap: 12px; flex-wrap: wrap; }
+.yiqing-actions .btn { justify-content: center; padding: 12px 21px; font-size: 15px; }
+.yiqing-actions .btn-primary { color: var(--bg); border: 1px solid transparent; }
+.yiqing-actions .btn:hover { transform: translateY(-2px); }
+.yiqing-actions span, .yiqing-download span { font: 12px var(--font-mono); color: var(--muted); }
+.yiqing-download { width: fit-content; padding: 12px 0; margin: 5px 0 -12px; font-size: 13px; color: var(--muted); }
+.yiqing-download:hover { color: var(--accent-2); }
+.yiqing a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+.yiqing-preview {
+  position: relative;
+  width: 96%;
+  margin: auto;
+  aspect-ratio: 1.08;
+}
+.yiqing-preview a {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 18px 36px #0007, 0 0 0 1px #ffffff42;
+  transition: transform .35s var(--ease-out);
+}
+.yiqing-screen {
+  width: 43%;
+  left: 0; bottom: 0;
+  border: 4px solid #201d1c;
+  border-radius: 12% / 6%;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+.yiqing-poster {
+  width: 53%;
+  right: 1%; top: 0;
+  border-radius: 9% / 5%;
+  transform: rotate(5deg);
+}
+.yiqing-preview img { display: block; width: 100%; height: auto; }
+.yiqing-poster span {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 26%;
+  aspect-ratio: 1;
+  height: fit-content;
+  border-radius: 50%;
+  background: #1a0c066b;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fffc;
+  color: white;
+  transform: rotate(-5deg);
+}
+.yiqing-poster svg { width: 42%; }
+@media (hover: hover) {
+  .yiqing-preview a:hover { transform: translateY(-4px) scale(1.025); z-index: 2; }
+  .yiqing-poster:hover span { background: var(--accent-1); transform: none; }
+}
+#yiqing-film {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: black;
+  width: min(92vw, 51.75vh, 580px);
+  width: min(92vw, 51.75dvh, 580px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  cursor: auto;
+}
+#yiqing-film::backdrop { background: #080503e6; backdrop-filter: blur(10px); }
+#yiqing-film video { width: 100%; height: 100%; display: block; object-fit: contain; }
+#yiqing-film button {
+  position: absolute;
+  right: 10px; top: 10px;
+  z-index: 1;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  font: 26px/1 var(--font-sans);
+  background: #100e0bbc;
+  color: white;
+  cursor: pointer;
+}
+html:has(#yiqing-film[open]) { overflow: hidden; }
+@media (max-width: 820px) {
+  .yiqing { grid-template-columns: 1fr; gap: 30px; padding: 28px clamp(18px, 5vw, 40px) 34px; }
+  .yiqing::before { background: radial-gradient(ellipse 75% 40% at 50% 75%, #ad592b45, transparent); }
+  .yiqing p { max-width: none; font-size: 14.5px; }
+  .yiqing-preview { width: min(94%, 385px); }
+  .yiqing-actions { margin-top: 22px; gap: 10px; }
+  .yiqing-actions .btn { font-size: 14px; padding: 11px 14px; gap: 6px; }
+}
+@media (max-width: 450px) {
+  .yiqing-actions .btn { flex: 1 0 auto; padding-inline: 8px; }
+  .yiqing .tags { gap: 6px; }
+  .yiqing .tags span { padding-inline: 8px; }
+}
+@media (max-width: 365px) {
+  .yiqing-actions span { display: none; }
+  .yiqing h3 { font-size: 21px; }
+}
+
 /* ---------- 照片磁贴 ---------- */
 .bento-photos { gap: 16px; }
 .photo-tile {
